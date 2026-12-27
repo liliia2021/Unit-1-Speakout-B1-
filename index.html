@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 1 Test · B1 · Interactive Worksheet</title>
+<style>
+:root{--bg:#fff;--fg:#1d2433;--mut:#5b6475;--card:#f4f6fb;--line:#c5cbe0;--acc:#2f6fed;--on:#fff;--ok:#1f9d55;--okbg:#dff5e8;--bad:#d64545;--badbg:#fde4e4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a26;--fg:#e8ecf6;--mut:#9aa4bd;--card:#1e2536;--line:#3a4560;--acc:#6c9bff;--on:#10151f;--ok:#55d68a;--okbg:#173b27;--bad:#ff8080;--badbg:#432127;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151a26;--fg:#e8ecf6;--mut:#9aa4bd;--card:#1e2536;--line:#3a4560;--acc:#6c9bff;--on:#10151f;--ok:#55d68a;--okbg:#173b27;--bad:#ff8080;--badbg:#432127;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:820px;margin:0 auto;padding:16px}
+h1{margin:.2em 0 0;font-size:1.8rem}.sub{color:var(--mut);margin:0 0 12px}
+h2{font-size:1.05rem;margin:0 0 4px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.inst{color:var(--mut);margin:0 0 10px;font-size:.93rem}
+.pts{float:right;font-weight:700;color:var(--acc);margin-left:8px}
+input#nm{width:100%;box-sizing:border-box;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+.bank,.zone{min-height:44px;border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
+.bank{background:var(--bg);border:1px dashed var(--line);margin-bottom:10px}
+.zone{border:2px dashed var(--line);background:var(--bg)}
+.chip{display:inline-block;padding:5px 11px;border-radius:999px;background:var(--acc);color:var(--on);cursor:grab;user-select:none;font-size:.93rem;border:2px solid transparent}
+.chip.sel{outline:3px solid var(--fg)}.chip.ok{background:var(--ok)!important}.chip.bad{background:var(--bad)!important}
+.gap{display:inline-flex;min-width:110px;min-height:30px;padding:2px 4px;vertical-align:middle;border:2px dashed var(--line);border-radius:8px;background:var(--bg);align-items:center}
+.gap::before{content:attr(data-n);color:var(--mut);font-size:.75rem;margin-right:4px}
+section p{margin:.45em 0}
+.q{margin:10px 0}.os{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.opt{padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;cursor:pointer;text-align:left}
+.opt.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.item{margin:10px 0}.line{min-height:46px}.line.ok{border-color:var(--ok);background:var(--okbg)}.line.bad{border-color:var(--bad);background:var(--badbg)}
+.fix{font-size:.88rem;color:var(--ok);margin-top:3px}
+.txt{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px 12px;font-size:.93rem;margin-bottom:10px}
+.vid{position:relative;padding-top:56.25%;margin-bottom:10px}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px}
+textarea{width:100%;box-sizing:border-box;min-height:160px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+button.main{background:var(--acc);color:var(--on);border:0;border-radius:10px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;margin-right:8px}button.main:disabled{opacity:.5}
+#res{display:none}#res table{width:100%;border-collapse:collapse}#res td{padding:5px;border-bottom:1px solid var(--line)}#res td:last-child{text-align:right}
+.tot{font-size:1.2rem;font-weight:800}#sst{margin:10px 0 0;font-weight:700}.sok{color:var(--ok)}.sbad{color:var(--bad)}#warn{color:var(--bad);font-weight:700}
+</style></head><body><main>
+<h1>Unit 1 Test · B1</h1>
+<p class="sub">Interactive worksheet · 100 points (85 checked automatically + 15 for writing marked by the teacher)</p>
+<input id="nm" placeholder="Name (not graded)">
+<p class="inst">Drag items to the right place, or tap an item and then tap the place. Tap an answer button to choose it.</p>
+<div id="tasks"></div>
+<section><button class="main" id="ck">Check answers</button><button class="main" id="rs">Try again</button><p id="warn"></p>
+<div id="res"><h2>Results</h2><table id="rt"></table><p id="sst" role="status"></p></div></section>
+<script>
+/* ===================== CONFIGURATION =====================
+   Paste your Google Apps Script Web App URL between the quotes below.
+   It must look like: https://script.google.com/macros/s/XXXX/exec
+   ========================================================= */
+var SHEETS_WEB_APP_URL="https://script.google.com/macros/s/AKfycby-QT12cZ733Xj4ZBR0yuqQ8ECI6pdqX00_HQuxAjSBk8_gdrF6aDzkzxdR8SGy6Qnc/exec";
+var TEST_NAME="Unit 1 Test B1 (Version A) + Working while travelling the world";
+/* ========================================================= */
+var $=function(s){return document.querySelector(s)},mk=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+var sh=function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0;var t=a[i];a[i]=a[j];a[j]=t}return a};
+var sel=null,uid=0,done=false,sent=false,TS=[];
+function unsel(){if(sel)sel.classList.remove('sel');sel=null}
+function zone(el,t,cap){el.classList.add('zone');el.dataset.t=t;el.cap=cap;
+ el.ondragover=function(e){e.preventDefault()};
+ el.ondrop=function(e){e.preventDefault();var c=document.getElementById(e.dataTransfer.getData('text/plain'));if(c)place(c,el)};
+ el.onclick=function(){if(sel)place(sel,el)}}
+function place(c,z){if(done||c.dataset.t!==z.dataset.t)return;
+ if(z.cap===1){var o=z.querySelector('.chip');if(o&&o!==c)o.home.appendChild(o)}
+ z.appendChild(c);unsel()}
+function chip(text,t,bank){var c=mk('span','chip',text);c.draggable=true;c.dataset.t=t;c.id='c'+(uid++);c.home=bank;
+ c.ondragstart=function(e){e.dataTransfer.setData('text/plain',c.id);unsel()};
+ c.onclick=function(e){e.stopPropagation();if(done)return;var z=c.parentElement;
+  if(z.dataset.build){place(c,z===c.home?z.line:c.home);return}
+  if(sel===c){unsel();return}unsel();sel=c;c.classList.add('sel')};
+ bank.appendChild(c);return c}
+function task(max,title,inst,fn){var n=TS.length+1,s=mk('section');var h=mk('h2','',n+'. '+title);var p=mk('span','pts');h.insertBefore(p,h.firstChild);
+ s.appendChild(h);s.appendChild(mk('p','inst',inst+' ('+max+' points)'));$('#tasks').appendChild(s);TS.push({max:max,sc:fn(s,n),pts:p})}
+function mcq(b,items,shuf){var rows=[];items.forEach(function(it,i){var r=mk('div','q'),o=mk('div','os'),idx=it[1].map(function(x,k){return k});if(shuf)idx=sh(idx);
+ r.appendChild(mk('div','',(i+1)+'. '+it[0]));
+ idx.forEach(function(k){var bt=mk('button','opt',it[1][k]);bt.dataset.k=k;bt.onclick=function(){if(done)return;o.querySelectorAll('.opt').forEach(function(x){x.classList.remove('sel')});bt.classList.add('sel')};o.appendChild(bt)});
+ r.appendChild(o);r.dataset.a=it[2];b.appendChild(r);rows.push(r)});
+ return function(){var c=0;rows.forEach(function(r){var s=r.querySelector('.opt.sel'),a=r.dataset.a;r.querySelectorAll('.opt').forEach(function(x){if(x.dataset.k===a)x.classList.add('ok')});if(s&&s.dataset.k===a)c++;else if(s)s.classList.add('bad')});return [c,rows.length]}}
+function gaps(b,n,lines,extra){var bank=mk('div','bank'),ans=[],g=[],k=0;bank.dataset.t=n;zone(bank,n,Infinity);b.appendChild(bank);
+ lines.forEach(function(l){var p=mk('p');if(l[0]==='#'){p.appendChild(mk('b','',l.slice(1)));b.appendChild(p);return}
+  l.split(/\[\[(.+?)\]\]/).forEach(function(s,i){if(i%2===0)p.appendChild(document.createTextNode(s));else{k++;var z=mk('span','gap');z.dataset.n=k;z.dataset.a=s;zone(z,n,1);p.appendChild(z);g.push(z);ans.push(s)}});b.appendChild(p)});
+ sh(ans.concat(extra||[])).forEach(function(a){chip(a,n,bank)});
+ return function(){var c=0;g.forEach(function(z){var ch=z.querySelector('.chip');if(!ch)return;var ok=ch.textContent===z.dataset.a;ch.classList.add(ok?'ok':'bad');if(ok)c++});return [c,g.length]}}
+function order(b,n,items){var ls=[];items.forEach(function(d,i){var a=d.split('|'),it=mk('div','item'),bk=mk('div','bank'),ln=mk('div','line');
+ bk.dataset.t=n;bk.dataset.build=1;ln.dataset.t=n;ln.dataset.build=1;bk.line=ln;ln.alts=a;zone(bk,n,Infinity);zone(ln,n,Infinity);
+ it.appendChild(mk('b','',(i+1)+'.'));it.appendChild(bk);it.appendChild(ln);b.appendChild(it);sh(a[0].split(' ')).forEach(function(w){chip(w,n,bk)});ls.push(ln)});
+ return function(){var c=0;ls.forEach(function(l){var got=Array.prototype.map.call(l.querySelectorAll('.chip'),function(x){return x.textContent}).join(' ');
+  if(l.alts.indexOf(got)>-1){l.classList.add('ok');c++}else{l.classList.add('bad');l.parentElement.appendChild(mk('div','fix','Correct: '+l.alts[0]))}});return [c,ls.length]}}
+
+/* 1 */ task(5,"Complete the sentences with the words and phrases.","Fill each gap with a word or phrase from the box.",function(b,n){return gaps(b,n,["I use a messenger app to stay [[in touch]] with my friends.","Paula [[gets on]] well with everyone she meets.","People say I [[take after]] my grandfather because we’ve got similar personalities.","I’m very [[friendly with]] my neighbours. I talk to them every day.","Mia [[looks up]] to her big brother. She respects him a lot."])});
+/* 2 */ task(5,"Choose the correct alternative.","Tap the correct word or phrase.",function(b){return mcq(b,[["I hope to have a ____ as a nurse in the future.",["career","profession"],"0"],["My mother ____ an online fashion company.",["runs","responsible for"],"0"],["Hassan works ____ so he only works on Saturday mornings.",["part-time","full-time"],"0"],["I was ____ for a few months, but I’ve got a job now.",["out of work","volunteer"],"0"],["You need the right ____ if you want to be a lawyer.",["qualifications","wages"],"0"]],1)});
+/* 3 */ task(5,"Complete the sentences with personality adjectives.","Drag the adjectives into the gaps. Two adjectives are extra.",function(b,n){return gaps(b,n,["James is very [[helpful]] sometimes. Yesterday, he did my shopping for me.","Silvia is quite [[serious]]. She’s quite quiet and she rarely makes jokes.","My mum is very [[patient]]. She always stays calm and she doesn’t get angry.","Mikel’s a [[generous]] guy. He paid for my dinner.","My cousin is quite [[bossy]]. He always tells other people what to do."],["shy","lazy"])});
+/* 4 */ task(5,"Complete the sentences with jobs.","Drag the jobs into the gaps. Two jobs are extra.",function(b,n){return gaps(b,n,["I’m a [[financial consultant]] so I give people advice about their money.","I’m a [[mechanic]] so I repair cars and other vehicles.","I’m a [[journalist]] so I write articles for magazines and newspapers.","I’m a [[shop assistant]] so I serve customers in a shop.","I’m a [[chef]] and I prepare food in a Greek restaurant."],["lawyer","nurse"])});
+/* 5 */ task(10,"Complete the conversations with the expressions.","Drag the expressions into the gaps.",function(b,n){return gaps(b,n,["#Conversation 1","A: [[Excuse me]], is anyone using this computer?","B: No. [[Help yourself]].","A: Thanks.","B: Is it your first time in this library?","A: Yes. [[How about you]]?","B: No, I’ve been a member for a long time.","A: Great. I’m Katrina, [[by the way]].","B: [[Nice to meet you]]. I’m Sakura.","#Conversation 2","A: It’s a(n) [[lovely morning]], isn’t it?","B: Yes. Beautiful weather.","A: Are you doing [[anything nice]] at the weekend?","B: Not really. [[What about you]]?","A: If the weather stays like this, I’ll probably go to the beach.","B: Lovely. Well, [[have fun]]!","A: Thanks! [[See you]] later."])});
+/* 6 */ task(6,"Choose the correct option (a, b or c).","Tap the correct answer.",function(b){return mcq(b,[["The restaurant was nice, but it was ____ expensive.",["a) quite an","b) bit","c) fairly"],"2"],["I spend ____ less time worrying nowadays.",["a) quite","b) a lot","c) pretty"],"1"],["It was ____ surprise to see Andrew yesterday.",["a) quite a","b) relatively","c) a bit"],"0"],["She’s ____ happy with her new motorbike.",["a) a bit","b) pretty","c) a quite"],"1"],["I’m tired so I need to sleep ____ more.",["a) fairly","b) lot","c) a bit"],"2"],["The actors were ____ good in the play.",["a) quite a","b) reasonably","c) a lot"],"1"]])});
+/* 7 */ task(7,"Choose the correct -ing or to + infinitive form.","Tap the correct form of the verb in brackets.",function(b){return mcq(b,[["We agreed ____ (meet) at six o’clock.",["to meet","meeting"],"0"],["Before ____ (leave), we must close all the windows.",["leaving","to leave"],"0"],["Can you imagine ____ (live) in a house next to the sea?",["living","to live"],"0"],["They expect ____ (arrive) early in the morning.",["to arrive","arriving"],"0"],["____ (drink) a lot of coffee gives me a headache.",["Drinking","To drink"],"0"],["I’d like ____ (watch) a film this evening.",["to watch","watching"],"0"],["She doesn’t mind ____ (lend) me her car.",["lending","to lend"],"0"]],1)});
+/* 8 */ task(7,"Put the words in the correct order to make sentences and questions.","Tap the words in the right order. Tap a word in the sentence to remove it. Capital letters and punctuation are not needed.",function(b,n){return order(b,n,["my sister is planning a holiday in austria","do you know where kate lives","i usually go running in the morning|in the morning i usually go running","are you looking for your keys","once in a while jonah comes to see us|jonah comes to see us once in a while","they are not staying here for long","he cleans his bedroom every day"])});
+/* 9 */ task(5,"Choose the correct words to complete the sentences.","Tap the correct word or phrase.",function(b){return mcq(b,[["Marcos speaks good Italian and he ____ speaks a little German.",["also","as well as"],"0"],["Everyone likes him ____ he’s friendly and easy-going.",["for example","because"],"1"],["He plays tennis in his free time and a little chess, ____.",["as well as","too"],"1"],["He helps me in different ways – ____, he helps me practise Italian.",["because","for example"],"1"],["He’s lived in Rome and Paris ____ London.",["as well as","too"],"0"]],1)});
+/* 10 */ task(15,"Working while travelling the world (Listening)","Watch the video and listen to three people talking about working while travelling. Choose the correct answer.",function(b){
+ var v=mk('div','vid');v.innerHTML='<iframe src="https://www.youtube.com/embed/dXKxR3p8fuw?rel=0&playsinline=1" title="Working while travelling the world" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen></iframe>';b.appendChild(v);
+ var vp=mk('p','inst','If the video does not play here, '),va=mk('a','','open it on YouTube');va.href='https://youtu.be/dXKxR3p8fuw';va.target='_blank';va.rel='noopener';vp.appendChild(va);vp.appendChild(document.createTextNode('.'));b.appendChild(vp);
+ return mcq(b,[["Which of these things is more important to Tom?",["a) The weather","b) The money","c) The work environment"],"0"],["Which is true about Tom’s routine?",["a) He sometimes works in the evenings.","b) He is not very organised and often works different hours.","c) He works from different types of places."],"2"],["Which of these words better describes Alex’s job?",["a) Performer","b) Assistant","c) Bingo caller"],"0"],["What does Alex think about his future?",["a) He doesn’t want to work 12 hours a day forever.","b) He’d like to keep his job and have a family.","c) He’d like to quit his job and have children someday."],"2"],["Where does Emma mainly sell her art?",["a) Popular places","b) Art shops","c) Restaurants"],"0"],["What is most important to Emma when choosing a destination?",["a) People should understand English.","b) It should be affordable and interesting.","c) There should be lots of local artists."],"1"]])});
+/* 11 */ task(5,"The volunteer fire service (Reading 1)","Read the text. Drag the topics (A–E) to the paragraphs (1–5).",function(b,n){
+ var bank=mk('div','bank'),tx=mk('div','txt'),tp=["A. What the volunteers do","B. Meeting a firefighter","C. Informing other people","D. Ingrid’s full-time job","E. How Ingrid became a volunteer"];
+ bank.dataset.t=n;zone(bank,n,Infinity);b.appendChild(bank);sh(tp).forEach(function(t){chip(t,n,bank)});
+ var P=["Ingrid Karlsson is a veterinary nurse. After completing her training in Sweden, she found a job with a vet in Somerset, England. She usually does medical tests and provides treatments for pets and farm animals but, occasionally, she does operations. Today, she’s treating a sick cow and tomorrow she’s helping the vet with an operation on a cat. But this isn’t Ingrid’s only job. In her spare time, she’s also a volunteer firefighter.","One day a firefighter brought a dog to the vet’s office. It had been injured in a fire. The dog had some burns, but they weren’t very serious. While she was treating the dog, she began talking to the firefighter about his job. Ingrid found out that the firefighter, called Patrick, was actually a volunteer. Most of the time, he worked as a mechanic in the local garage. This was a surprise for Ingrid because she thought all firefighters worked full-time. Patrick saw that Ingrid was interested in his job and offered to show her around the fire station.","The following Saturday, she went to the fire station and met the other firefighters. The team were easy-going and happy to show her around. She found out that most of them had other jobs, but they worked 10–15 hours a week as firefighters. They spent most of their time looking after the equipment and practising putting out fires. However, in an emergency, they had to stop what they were doing and go quickly to the fire station. Sometimes they even had to leave their other jobs to go and put out a fire.","After meeting the firefighters and seeing the fire station, Ingrid decided to become a volunteer. She thought it was a great way to help her community. However, before being allowed to respond to emergency calls, she had to attend different training courses. The courses included learning how to use the equipment, emergency care and giving advice to the public. When she completed her training, Ingrid was allowed to ride in the fire engine and attend emergencies.","Ingrid also visits local schools and businesses to talk about the volunteer fire service. A lot of people don’t realise that many places don’t have full-time firefighters. Ingrid explains how much work the firefighters do for their community without getting a salary. She also tells them the story about Patrick and the dog and why she joined the volunteer fire service. By telling her story, Ingrid hopes that other people will give up their time as well."],A="DBAEC",g=[];
+ tx.appendChild(mk('p','','The volunteer fire service')).style.fontWeight='700';
+ P.forEach(function(p,i){var h=mk('p');h.appendChild(mk('b','',(i+1)+'. '));var z=mk('span','gap');z.dataset.n='';z.dataset.a=A[i];zone(z,n,1);h.appendChild(z);g.push(z);tx.appendChild(h);tx.appendChild(mk('p','',p))});b.appendChild(tx);
+ return function(){var c=0;g.forEach(function(z){var ch=z.querySelector('.chip');if(!ch)return;var ok=ch.textContent[0]===z.dataset.a;ch.classList.add(ok?'ok':'bad');if(ok)c++});return [c,g.length]}});
+/* 12 */ task(10,"The volunteer fire service (Reading 2)","Read the text above again. Choose the correct answer.",function(b){return mcq(b,[["What do we learn about Ingrid in the first paragraph?",["A) She often does operations on pets and farm animals.","B) She studied to be a veterinary nurse in Sweden.","C) She would like to find a job in England one day.","D) She is unhappy working as a veterinary nurse."],"1"],["How did Ingrid meet Patrick?",["A) Patrick brought his pet to the vet’s office.","B) Ingrid had a problem with her car.","C) Ingrid was visiting the fire station.","D) Patrick wanted to help an injured animal."],"3"],["What did Ingrid learn about the firefighters?",["A) They all worked part-time for the fire service.","B) They didn’t like people visiting the fire station.","C) They spent most of their time on emergency calls.","D) They all wanted to find new jobs."],"0"],["Why did Ingrid become a volunteer firefighter?",["A) She wanted to ride in a fire engine.","B) She wanted to find a better job.","C) She wanted to do something useful.","D) She wanted to meet new people."],"2"],["Why does Ingrid visit schools and businesses?",["A) To ask people to volunteer for the fire service.","B) To inform them about the dangers of fire.","C) To make sure their buildings are safe.","D) To ask them to give money to the fire service."],"0"]])});
+/* 13 */ task(15,"Writing: A good friend","You have seen this advertisement in a magazine: “We want readers to write a description of a good friend. Talk about: their personality, their lifestyle, why you get on well.” Write your description in about 100 words. Your teacher will mark this task.",function(b){var t=mk('textarea'),w=mk('p','inst','Words: 0');t.id='wr';t.oninput=function(){var m=t.value.trim().match(/\S+/g);w.textContent='Words: '+(m?m.length:0)};b.appendChild(t);b.appendChild(w);return function(){t.readOnly=true;return null}});
+
+function norm(x){return Math.round(x*100)/100}
+function setSt(t,c){var e=$('#sst');e.textContent=t;e.className=c||''}
+function check(){if(done)return;var nm=$('#nm').value.trim();if(!nm){$('#warn').textContent='Please write your name at the top first.';$('#nm').focus();return}
+ $('#warn').textContent='';done=true;unsel();var tb=$('#rt'),auto=0,amax=0,cc=0,ti=0,sc=[];tb.innerHTML='';
+ TS.forEach(function(t,i){var r=t.sc(),tr=mk('tr');tr.appendChild(mk('td','','Task '+(i+1)));
+  if(r){var s=norm(t.max*r[0]/r[1]);auto+=s;amax+=t.max;cc+=r[0];ti+=r[1];sc.push(s);t.pts.textContent=s+' / '+t.max;tr.appendChild(mk('td','',s+' / '+t.max))}
+  else{sc.push(null);t.pts.textContent='teacher / '+t.max;tr.appendChild(mk('td','','marked by teacher / '+t.max))}tb.appendChild(tr)});
+ auto=norm(auto);var tr=mk('tr');tr.appendChild(mk('td','tot','Checked automatically'));tr.appendChild(mk('td','tot',auto+' / '+amax));tb.appendChild(tr);
+ $('#res').style.display='block';$('#ck').disabled=true;$('#res').scrollIntoView({behavior:'smooth'});
+ try{var d={id:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2),submittedAt:new Date().toISOString(),localTime:new Date().toLocaleString(),name:nm};
+  sc.forEach(function(s,i){if(s!==null)d['task'+(i+1)]=s});
+  d.autoScore=auto;d.autoMax=amax;d.percentage=norm(auto/amax*100);d.correct=cc;d.totalItems=ti;d.writingText=$('#wr').value.trim();d.writingWords=(d.writingText.match(/\S+/g)||[]).length;d.testName=TEST_NAME;submit(d)}
+ catch(e){setSt('We could not confirm that your results were delivered to your teacher. Please contact your teacher and show them your result on this page.','sbad')}}
+function submit(d){if(sent)return;sent=true;var u=SHEETS_WEB_APP_URL;
+ if(!/^https:\/\/script\.google\.com\/(a\/macros\/[^\/\s]+\/|macros\/)s\/[^\s\/]+\/exec$/.test(u)){setSt('Your results could not be sent automatically. Please contact your teacher and show them your result on this page.','sbad');return}
+ setSt('Sending your results…','');
+ var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},20000);
+ var o={method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),redirect:'follow'};if(ctl)o.signal=ctl.signal;
+ fetch(u,o).then(function(r){if(!r.ok)throw new Error('http');return r.json()}).then(function(j){clearTimeout(tm);if(j&&j.ok===true)setSt('Your results have been submitted successfully!','sok');else throw new Error('bad')})
+ .catch(function(){clearTimeout(tm);setSt('We could not confirm that your results were delivered to your teacher. Please contact your teacher and show them your result on this page.','sbad')})}
+$('#ck').onclick=check;$('#rs').onclick=function(){location.reload()};
+document.body.onclick=function(e){if(!e.target.closest('.chip,.zone'))unsel()};
+</script></main></body></html>
